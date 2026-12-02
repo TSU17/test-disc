@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test DISC équipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, pédagogique — un rapport d'analyse que tout le monde comprend
+   IDEA: la carte DISC à quatre quadrants, comme une boussole posée sur la table
+   PICTURE: la fiche « L'essentiel » : style, roue, barres et 4 colonnes lisibles en un coup d'œil
+   COLOUR and TYPE: fond pierre + les 4 couleurs DISC en aplats ; Schibsted Grotesk
+   LAYOUT: test en une colonne ; rapport = fiche synthèse puis analyses détaillées repliables */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#14171c);--card:light-dark(#fff,#1d2128);--ink:light-dark(#16181c,#eceae6);--mute:light-dark(#5d6168,#a5a9b0);--line:light-dark(#e1ddd6,#2e333b);
+--D:#d6332a;--I:#d99a00;--S:#2e9e5b;--C:#1f6fd1;--Dt:light-dark(#fbe3e1,#3a1d1b);--It:light-dark(#fdf1cf,#3a3016);--St:light-dark(#dff2e6,#173023);--Ct:light-dark(#dde9fa,#172840)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:24px;font-weight:800}h3{font-size:17px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+header.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--card)}
+.logo{display:flex;gap:4px;align-items:center;font-weight:800}.logo i{width:14px;height:14px;border-radius:3px;display:inline-block}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.ghost[aria-current=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--C);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.wheel{width:100%;max-width:420px;margin:0 auto;display:block}.wheel text{font-family:"Schibsted Grotesk",sans-serif}
+.legend4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.legend4 div{padding:12px 14px;border-radius:12px}.legend4 b{display:block;font-size:17px}
+.progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 22px}.progress i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.block{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:10px;align-items:center;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.row .w{font-size:19px;font-weight:700}.row.long .w{font-size:16px;font-weight:500;line-height:1.35}
+.pick{background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 6px;font-size:14px}
+.pick.on.p{background:var(--S);border-color:var(--S);color:#fff}.pick.on.m{background:var(--D);border-color:var(--D);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:10px;font-size:13px;font-weight:700;color:var(--mute);padding:0 8px 0 16px}.hd span{text-align:center}
+.sit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.sit .sq{font-weight:800;font-size:18px;margin:0 0 12px}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}.lk .sl{text-align:right}.lk span{font-size:15px}
+.dots{display:flex;gap:6px;align-items:center}
+.dot6{min-height:0;padding:0;border-radius:50%;background:transparent;border:2px solid var(--mute);display:grid;place-items:center}
+.dot6.on{background:var(--ink);border-color:var(--ink)}.dot6 s{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scalehint{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.actions{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--line)}
+.style{font-size:clamp(44px,8vw,76px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:10px;align-items:center}
+.bar .l{font-weight:800;font-size:15px}.track{position:relative;height:26px;background:var(--line);border-radius:8px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:50%;border-radius:0 4px 4px 0}.track i.a{top:50%;bottom:0;opacity:.45}
+.track:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--bg)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ul{padding-left:1.1em;margin:.3em 0}li{margin:.25em 0}
+.sec{margin-top:18px}.how{font-size:14px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:10px 0}
+.lvl{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.sheet{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sheet .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;padding:clamp(18px,3vw,30px);align-items:center}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.cols>div{padding:16px 18px;border-right:1px solid var(--line)}.cols>div:last-child{border-right:0}.cols h3{font-size:15px;margin-bottom:.3em}.cols ul{font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg)}
+.strip>div{padding:12px 18px;border-right:1px solid var(--line)}.strip>div:last-child{border-right:0}.strip b{display:block;font-size:15px}.strip span{font-size:13px;color:var(--mute)}
+.cont{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.cont:last-child{border-bottom:0}
+.ch{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.cl{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--la) 0%,var(--line) 40%,var(--line) 60%,var(--ra) 100%)}
+.cl i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--card);transform:translate(-50%,-50%)}
+.cl i.p{background:var(--card);border:3px solid var(--ink);width:14px;height:14px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:19px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.sec>summary::-webkit-details-marker{display:none}details.sec>summary:after{content:"+";font-size:24px;color:var(--mute)}details.sec[open]>summary:after{content:"–"}
+details.sec[open]>summary{border-radius:14px 14px 0 0}details.sec>.card{border-top:0;border-radius:0 0 14px 14px}
+details.sec summary span{font-weight:500;font-size:14px;color:var(--mute);margin-left:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+code.k{display:block;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.cols,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:nth-child(2),.strip>div:nth-child(2){border-right:0}.cols>div:nth-child(-n+2),.strip>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.hero,.grid2,.sheet .top{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){details.sec summary span{display:none}.ch{flex-wrap:wrap}.ch .mute{order:-1;width:100%}.row,.hd{grid-template-columns:minmax(0,1fr) 70px 70px;gap:6px}.row .w{font-size:17px}.bar{grid-template-columns:84px minmax(0,1fr) 62px}.bar .l{font-size:13px}
+.lk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.lk .sl{text-align:left}.lk .sr{text-align:right}.lk .dots{grid-column:1/-1;grid-row:2;justify-content:space-between}
+.cols,.strip{grid-template-columns:minmax(0,1fr)}.cols>div,.strip>div{border-right:0;border-bottom:1px solid var(--line)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i style="background:var(--D)"></i><i style="background:var(--I)"></i><i style="background:var(--S)"></i><i style="background:var(--C)"></i>&nbsp; Test DISC</div>
+  <nav><button class="ghost" id="navTest" aria-current="true">Le test</button><button class="ghost" id="navTeam">Vue équipe</button></nav>
+</header>
+<main id="app" class="band"><div class="wrap"><p class="mute">Chargement…</p></div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const L=["D","I","S","C"],N=20,SP=3;
+const NAME={D:"Dominance",I:"Influence",S:"Stabilité",C:"Conformité"};
+const FOCUS={D:"résultats et défis",I:"personnes et enthousiasme",S:"rythme et coopération",C:"qualité et précision"};
+const Q={D:"Comment je gère les problèmes et les défis",I:"Comment je gère les relations et j'influence",S:"Comment je gère le rythme et le changement",C:"Comment je gère les règles et les détails"};
+// Parties 1 et 2 : 20 séries de 4 mots de valeur équivalente [D, I, S, C]
+const BLOCKS=[
+["Décidé(e)","Enthousiaste","Patient(e)","Précis(e)"],["Direct(e)","Sociable","Calme","Méthodique"],
+["Audacieux(se)","Persuasif(ve)","Loyal(e)","Prudent(e)"],["Exigeant(e)","Expressif(ve)","À l'écoute","Rigoureux(se)"],
+["Compétitif(ve)","Optimiste","Conciliant(e)","Analytique"],["Déterminé(e)","Chaleureux(se)","Fiable","Organisé(e)"],
+["Tenace","Spontané(e)","Posé(e)","Perfectionniste"],["Franc(he)","Communicatif(ve)","Coopératif(ve)","Factuel(le)"],
+["Ambitieux(se)","Inspirant(e)","Constant(e)","Logique"],["Indépendant(e)","Charismatique","Bienveillant(e)","Consciencieux(se)"],
+["Pragmatique","Convivial(e)","Serein(e)","Minutieux(se)"],["Volontaire","Démonstratif(ve)","Arrangeant(e)","Structuré(e)"],
+["Pressé(e) d'agir","Ouvert(e) aux autres","Régulier(e)","Attentif(ve) aux règles"],["Combatif(ve)","Drôle","Solidaire","Objectif(ve)"],
+["Meneur(se)","Animé(e)","Tranquille","Exact(e)"],["Résolu(e)","Jovial(e)","Accommodant(e)","Scrupuleux(se)"],
+["Fonceur(se)","Entraînant(e)","Paisible","Réfléchi(e)"],["Assuré(e)","Expansif(ve)","Dévoué(e)","Discipliné(e)"],
+["Entreprenant(e)","Liant(e)","Modéré(e)","Ordonné(e)"],["Catégorique","Extraverti(e)","Prévenant(e)","Rationnel(le)"]];
+// Partie 2 : 16 situations de travail, 4 réactions [question, D, I, S, C]
+const WORK=[
+["En réunion d'équipe, mon poste me demande surtout de…","trancher et faire avancer les décisions","animer et faire participer chacun","écouter et veiller à ce que tout le monde suive","apporter des données précises et vérifiées"],
+["Quand un projet prend du retard, on attend de moi que…","je reprenne la main et fixe de nouvelles échéances","je remobilise l'équipe et garde le moral","j'aide là où il y a besoin, sans affoler personne","j'analyse les causes et réorganise le planning"],
+["Face à un interlocuteur mécontent (client, filiale, collègue), je dois…","proposer vite une solution concrète","désamorcer par le contact et la bonne humeur","écouter patiemment et rassurer","vérifier les faits et répondre précisément"],
+["Pour une nouvelle tâche, mon poste exige surtout…","d'obtenir le résultat rapidement","de convaincre les autres d'y adhérer","de l'intégrer sans désorganiser le travail en cours","de la réaliser exactement selon les règles"],
+["Dans mes messages écrits au travail, on attend de moi…","des messages courts qui vont à l'essentiel","un ton engageant qui donne envie","un ton cordial et rassurant","des messages complets, structurés et sans erreur"],
+["Quand une règle me semble inadaptée, je dois…","la remettre en cause pour avancer","en parler et rallier d'autres personnes","continuer à l'appliquer pour ne pas déstabiliser","l'appliquer et documenter le problème"],
+["Mon rôle dans l'équipe consiste surtout à…","fixer le cap et les priorités","créer de l'élan et de la motivation","assurer la continuité et l'entraide","garantir la qualité et la fiabilité"],
+["Lors d'un changement d'outil ou de process, on attend de moi que…","je le déploie vite","je le présente et donne envie de l'utiliser","j'accompagne chacun pas à pas","je vérifie qu'il fonctionne correctement avant tout"],
+["Quand deux collègues sont en désaccord, je dois…","arbitrer et décider","détendre l'atmosphère et renouer le dialogue","écouter chacun et chercher un compromis","revenir aux faits et aux règles"],
+["Sous pression, mon poste me demande de…","garder le contrôle et décider vite","rester positif(ve) et entraîner les autres","rester calme et constant(e)","rester précis(e) malgré l'urgence"],
+["Pour présenter un résultat à ma hiérarchie, je dois…","mettre en avant l'impact et les décisions à prendre","raconter une histoire qui marque","montrer comment l'équipe y a contribué","présenter des chiffres détaillés et vérifiés"],
+["Avec un nouvel arrivant, on attend de moi…","que je lui fixe des objectifs clairs","que je l'intègre et le présente à tous","que je l'accompagne avec patience","que je lui transmette les procédures en détail"],
+["Ce qui est le plus valorisé dans mon poste…","les résultats obtenus","le relationnel et l'influence","la fiabilité et la régularité","l'exactitude et la rigueur"],
+["Quand une erreur est découverte, mon rôle est de…","corriger tout de suite et passer à la suite","informer les personnes concernées avec tact","rassurer et éviter que l'équipe soit déstabilisée","trouver la cause et sécuriser le process"],
+["Dans une négociation, on attend de moi…","que je défende fermement nos intérêts","que je crée une relation favorable","que je trouve un accord qui convienne à tous","que je m'appuie sur des arguments factuels"],
+["Face à une opportunité imprévue, mon poste me demande de…","la saisir rapidement","la partager et embarquer du monde","l'évaluer sans bousculer l'organisation","étudier les risques avant de m'engager"]];
+const NW=WORK.length,ORDW=WORK.map((_,i)=>{const r=[0,1,2,3].map(k=>(k+i+1)%4);return i%2?r:r.reverse()});
+const ORDER=BLOCKS.map((_,i)=>{const r=[0,1,2,3].map(k=>(k+i)%4);return i%2?r.reverse():r});
+// Partie 3 : 12 tendances bipolaires [nom, pôle gauche, lettre, pôle droit, lettre, texte gauche, texte droit]
+const TS=[
+["Mode de raisonnement","Factuel","C","Intuitif","I","Vous vous appuyez sur les faits, les chiffres et les preuves avant de vous faire un avis.","Vous vous fiez à votre ressenti, à votre expérience et à l'impression d'ensemble."],
+["Mode de communication","Structuré","C","Relationnel","I","Vous communiquez de façon organisée, précise et détaillée, souvent par écrit.","Vous communiquez de façon vivante et chaleureuse, de préférence à l'oral."],
+["Prise de décision","Réfléchi","S","Spontané","I","Vous prenez le temps de peser le pour et le contre avant de vous engager.","Vous décidez vite, sur le moment, et ajustez en chemin."],
+["Mode d'interaction","Prévenant","S","Engageant","I","Vous soutenez les autres avec discrétion, par l'écoute et l'aide concrète.","Vous entraînez les autres par votre énergie et vos prises de parole."],
+["Gestion des priorités","Respect des règles","C","Efficacité","D","Entre la règle et le délai, vous choisissez plutôt la règle.","Entre la règle et le délai, vous choisissez plutôt le résultat."],
+["Transmission des consignes","Précis et nuancé","C","Direct et ferme","D","Vous donnez des consignes détaillées et recadrez avec tact, en vous appuyant sur les faits.","Vous dites clairement et rapidement ce que vous attendez, sans détour."],
+["Relation au changement","Prudent","S","Moteur","D","Vous accompagnez le changement une fois que vous en comprenez le sens et que vous avez pu vous préparer.","Vous provoquez le changement et aimez bousculer l'existant."],
+["Source de motivation","Tourné vers les autres","S","Tourné vers ses objectifs","D","Vous êtes motivé(e) par le fait d'être utile et de soutenir l'équipe, parfois au détriment de vous-même.","Vous êtes motivé(e) par vos objectifs, votre progression et la défense de vos priorités."],
+["Mode de collaboration","Collaboratif","I","Directif","D","Vous cherchez l'adhésion et le consensus pour avancer ensemble.","Vous fixez la direction, répartissez les rôles et tranchez."],
+["Investissement relationnel","Orienté relation","I","Orienté résultat","D","Une bonne journée, ce sont d'abord de bons échanges.","Une bonne journée, c'est d'abord du travail concrètement accompli."],
+["Fiabilisation du résultat","Méthode et constance","S","Rigueur et contrôle","C","Vous sécurisez le résultat par une méthode éprouvée appliquée avec régularité.","Vous sécurisez le résultat en vérifiant et contrôlant chaque détail."],
+["Organisation du travail","Continuité","S","Exactitude","C","Vous recherchez un rythme stable et des tâches prévisibles, menées jusqu'au bout.","Vous recherchez des standards précis et des critères de qualité clairs."]];
+const SIT=[
+[0,"Pour me faire un avis sur un sujet…","je cherche des chiffres et des preuves","je me fie à mon ressenti et à mon expérience"],
+[1,"Pour expliquer un sujet à mon équipe…","je prépare un support structuré et détaillé","j'en parle de vive voix, de façon vivante"],
+[2,"Face à une décision importante…","je prends le temps de peser le pour et le contre","je décide vite et j'ajuste en route"],
+[3,"Avec un collègue en difficulté…","je l'écoute et je l'aide concrètement, discrètement","je le remotive avec énergie et bonne humeur"],
+[4,"Une procédure ralentit un dossier urgent…","je la respecte quand même","je la contourne pour tenir le délai"],
+[5,"Quand je confie une tâche…","je donne des consignes écrites et détaillées","je dis clairement ce que j'attends, en deux phrases"],
+[6,"Un changement d'organisation est annoncé…","j'ai besoin de comprendre et de me préparer","je m'y lance vite, voire je le pousse"],
+[7,"Ce qui me motive le plus au travail…","rendre service et être utile à l'équipe","atteindre mes objectifs et progresser"],
+[8,"Pour faire avancer un projet de groupe…","je cherche l'adhésion de chacun","je fixe la direction et je répartis les rôles"],
+[9,"À la fin d'une bonne journée, ce qui compte…","les bons échanges que j'ai eus","ce que j'ai concrètement accompli"],
+[10,"Pour garantir un résultat fiable…","j'applique une méthode éprouvée, avec régularité","je vérifie et contrôle chaque détail"],
+[11,"Mon organisation idéale…","un rythme stable, des tâches prévisibles","des standards précis et des critères de qualité clairs"],
+[0,"Quand on me présente un nouveau projet…","je veux d'abord voir les données","je juge sur la vision et l'énergie du porteur"],
+[1,"Par écrit, mes messages sont plutôt…","complets, précis, organisés en points","courts, chaleureux, informels"],
+[2,"Une opportunité se présente à la dernière minute…","je préfère m'y préparer avant de m'engager","j'y vais, on verra bien"],
+[3,"En réunion, j'interviens plutôt…","quand on me sollicite, pour soutenir une idée","spontanément, pour lancer des idées"],
+[4,"Ce qui compte le plus dans un livrable…","qu'il soit conforme et sans erreur","qu'il soit livré à temps et qu'il fasse le travail"],
+[5,"Si quelqu'un ne fait pas ce qui était prévu…","je reprends les faits et la règle, avec tact","je le lui dis franchement, sans détour"],
+[6,"Mon rapport à la nouveauté…","je préfère ce qui a fait ses preuves","j'aime tester et bousculer ce qui existe"],
+[7,"Il faut répartir une charge de travail en plus…","je prends ma part, voire plus, pour soulager les autres","je défends mes priorités et mon temps"],
+[8,"En cas de désaccord dans l'équipe…","je cherche un terrain d'entente","je tranche pour avancer"],
+[9,"Un nouveau collègue arrive…","je prends du temps pour faire connaissance","je lui explique d'abord ce qu'on attend de lui"],
+[10,"Mon point fort sur un dossier…","la continuité : je le suis du début à la fin","l'exactitude : rien ne m'échappe"],
+[11,"Une erreur est découverte dans mon travail…","je corrige et reprends le fil calmement","j'analyse d'où elle vient pour qu'elle ne se reproduise pas"]];
+const SPERM=[0,4,8,13,17,21,1,5,9,14,18,22,2,6,10,15,19,23,3,7,11,12,16,20];
+const flip=i=>i>=12; // la moitié des énoncés est inversée pour éviter de toujours cocher le même côté
+const SIX=["Tout à fait","Plutôt","Un peu","Un peu","Plutôt","Tout à fait"];
+const PARTS=[{k:"nat",n:N,t:"Partie 1 sur 3 — Qui je suis",q:"Quels mots vous décrivent le mieux, au naturel ?",h:"Pensez à vous en dehors du travail, avec des proches, quand vous n'avez rien à prouver."},
+{k:"adp",n:NW,t:"Partie 2 sur 3 — Ce que mon poste me demande",q:"",h:"Pas ce que vous aimeriez faire : ce que votre poste actuel attend de vous."},
+{k:"sit",n:8,t:"Partie 3 sur 3 — Mises en situation",q:"Dans votre travail, de quelle phrase êtes-vous le plus proche ?",h:"Cliquez sur un rond : plus il est proche d'une phrase, plus vous vous y reconnaissez."}];
+const TOTAL=N+NW+8,OFF=[0,N,N+NW];
+
+const LV={D:{h:"Vous allez droit au but, décidez vite et aimez avoir la main sur les sujets. Les défis et la confrontation ne vous font pas peur.",m:"Vous savez vous affirmer et trancher quand la situation l'exige, sans en faire votre mode par défaut.",l:"Vous privilégiez l'accord plutôt que l'affrontement. Vous décidez de préférence après concertation et évitez d'imposer."},
+I:{h:"Vous communiquez avec aisance et énergie, aimez convaincre et créer du lien. Vous êtes à l'aise à l'oral et en groupe.",m:"Vous êtes sociable quand il le faut, tout en restant mesuré(e) dans l'expression de vos émotions.",l:"Vous êtes plutôt réservé(e) et factuel(le) : vous convainquez par le fond plus que par l'enthousiasme et préférez les échanges en petit comité."},
+S:{h:"Vous travaillez à un rythme régulier, appréciez la stabilité et êtes une ressource fiable et patiente pour l'équipe.",m:"Vous appréciez une certaine stabilité mais acceptez le changement dès qu'il est expliqué.",l:"Vous aimez la variété et le mouvement ; la routine vous pèse et vous passez vite d'un sujet à l'autre."},
+C:{h:"Vous êtes attentif(ve) aux détails, aux règles et à la qualité ; vous analysez avant de décider et visez l'exactitude.",m:"Vous respectez les règles et soignez la qualité, tout en sachant vous contenter d'un résultat « suffisant » quand c'est pertinent.",l:"Vous êtes à l'aise avec l'imprécision et l'improvisation ; les règles sont pour vous des repères plus que des contraintes."}};
+
+const P={
+D:{forces:["Décide vite, même dans l'incertitude","Fait avancer les projets et lève les blocages","Vise des résultats ambitieux"],
+besoins:["Autonomie et marge de manœuvre","Des défis et des objectifs clairs","Des résultats visibles et rapides"],peurs:"perdre le contrôle, être mis(e) devant le fait accompli, l'inefficacité",
+env:"Des objectifs ambitieux, de l'autonomie, des décisions rapides, peu de routine.",
+stress:["Devient autoritaire et tranchant(e)","S'impatiente, coupe la parole","Décide seul(e) sans consulter"],
+progres:["Écouter avant de trancher","Expliquer le pourquoi de ses décisions","Reconnaître les efforts autant que les résultats"],
+faire:["Aller droit au but, être bref","Proposer des options et leurs conséquences","Parler objectifs, résultats et délais"],
+eviter:["Les digressions et le flou","Imposer sans laisser de choix","Les détails qui n'aident pas à décider"],adapt:"Soyez direct(e) et rapide, centrez-vous sur les résultats, laissez-lui la décision finale."},
+I:{forces:["Crée du lien et une bonne énergie","Convainc et embarque les autres","Apporte idées nouvelles et optimisme"],
+besoins:["Reconnaissance et visibilité","Un environnement convivial","Variété et liberté d'expression"],peurs:"être rejeté(e), ignoré(e) ou mal apprécié(e)",
+env:"Une équipe conviviale, des échanges fréquents, de la variété et de la reconnaissance.",
+stress:["Parle beaucoup, se disperse","Devient émotif(ve) ou désorganisé(e)","Évite les sujets qui fâchent"],
+progres:["Tenir ses engagements jusqu'au bout","S'appuyer sur des faits, pas seulement l'intuition","Gérer son temps et ses priorités"],
+faire:["Être chaleureux, laisser place à l'échange","Valoriser ses idées","Mettre les accords par écrit ensuite"],
+eviter:["La froideur et la distance","Noyer l'échange sous les chiffres","La critique en public"],adapt:"Montrez de l'intérêt pour la personne, restez positif(ve), formalisez ensuite les décisions."},
+S:{forces:["Fiable et constant(e)","Écoute et soutient ses collègues","Apaise les tensions, fait vivre l'équipe"],
+besoins:["Stabilité et visibilité sur ce qui arrive","Un climat de confiance","Du temps pour s'adapter aux changements"],peurs:"les changements brusques, l'instabilité, les conflits ouverts",
+env:"Un cadre stable, des rôles clairs, une équipe soudée, des changements préparés.",
+stress:["Se met en retrait, dit oui sans le penser","Résiste en silence au changement","Garde ses désaccords pour lui/elle"],
+progres:["Exprimer plus tôt ses désaccords","Voir le changement comme une opportunité","Savoir dire non et prioriser"],
+faire:["Annoncer les changements à l'avance","Être patient et sincère","Demander son avis en tête-à-tête"],
+eviter:["Bousculer ou imposer brutalement","Les changements de dernière minute","Les échanges agressifs"],adapt:"Ralentissez, rassurez, expliquez le « comment » et laissez du temps."},
+C:{forces:["Rigueur, précision, sens de la qualité","Analyse avec logique et recul","Sécurise les livrables et les process"],
+besoins:["Des informations fiables et complètes","Des règles et attentes claires","Du temps pour analyser avant de décider"],peurs:"la critique de son travail, l'erreur, l'imprécision",
+env:"Des process clairs, du temps pour bien faire, des informations fiables, peu d'interruptions.",
+stress:["Se replie et devient très critique","S'enferme dans l'analyse, retarde la décision","Se protège derrière les règles"],
+progres:["Décider sans attendre l'information parfaite","Partager davantage ses idées et son travail","Accepter un niveau « suffisant » quand c'est pertinent"],
+faire:["Venir préparé, avec faits et données","Être logique, précis et structuré","Laisser du temps pour étudier"],
+eviter:["L'approximation, les promesses non tenues","Presser la décision","Les arguments purement émotionnels"],adapt:"Soyez factuel(le) et précis(e), donnez des sources, laissez du temps de réflexion."}};
+
+const ARCH={D:["Le Décideur","Va droit aux résultats, aime trancher et prendre les commandes."],I:["Le Communicant","Embarque les autres par son énergie, son optimisme et son aisance relationnelle."],
+S:["Le Pilier","Stable et loyal, soutient l'équipe et assure la continuité."],C:["L'Analyste","Précis et rigoureux, sécurise la qualité par l'analyse."],
+DI:["Le Moteur","Rapide et convaincant, lance les projets et entraîne les autres."],ID:["Le Mobilisateur","Persuasif et dynamique, rallie l'équipe autour d'objectifs."],
+DS:["Le Persévérant","Orienté résultats mais constant, tient le cap dans la durée."],SD:["Le Bâtisseur","Fiable et tenace, avance avec régularité vers l'objectif."],
+DC:["Le Stratège","Exigeant et analytique, vise des résultats de haute qualité."],CD:["L'Architecte","Rigoureux et déterminé, construit des solutions solides."],
+IS:["Le Fédérateur","Chaleureux et à l'écoute, crée la cohésion de l'équipe."],SI:["Le Facilitateur","Bienveillant et accessible, aide chacun à trouver sa place."],
+IC:["Le Conseiller","Allie aisance relationnelle et sens du détail pour convaincre avec des faits."],CI:["Le Pédagogue","Précis mais ouvert, explique et transmet avec clarté."],
+SC:["Le Garant","Patient et méthodique, assure la constance et la fiabilité des processus."],CS:["Le Spécialiste","Méthodique et posé, excelle dans la qualité et le suivi rigoureux."]};
+const ZONES=[[45,"D","Affirmé(e), direct(e), orienté(e) résultats. Aime diriger et peut s'impatienter si cela n'avance pas."],[0,"D/I","Énergique et persuasif(ve), aime les idées nouvelles et faire bouger les choses."],
+[-45,"I","Extraverti(e), optimiste, à l'aise dans la relation et la variété."],[-90,"I/S","Soutient, rassemble et crée de la bonne volonté autour de lui/d'elle."],
+[-135,"S","Patient(e), favorise la stabilité, travaille à rythme régulier."],[180,"S/C","Diplomate et méthodique, centré(e) sur la tâche, n'aime pas l'ambiguïté."],
+[135,"C","Axé(e) sur les faits et l'analyse, précis(e), apprécie l'ordre et les règles."],[90,"C/D","Efficace, analytique, organisé(e), conscient(e) des conséquences, pragmatique."]];
+
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fresh=n=>({name:n||"",part:0,i:0,ans:{nat:[],adp:[],sit:[]},t0:0});
+let st=ls.get("disc_draft4")||fresh();
+let view="intro",db=null,myId=null,canSeeTeam=false,team={},manual=[];
+
+// ===== Calculs =====
+function score(ans,n){const r={D:0,I:0,S:0,C:0};ans.forEach(a=>{if(a){r[L[a.p]]++;r[L[a.m]]--}});const o={};L.forEach(k=>o[k]=Math.max(0,Math.min(100,Math.round(50+r[k]*50/n))));return o}
+function tends(sit){return TS.map((_,t)=>{let s=0;SIT.forEach((it,i)=>{if(it[0]===t){const v=sit[i];s+=v==null?2.5:(flip(i)?5-v:v)}});return Math.round(s/10*100)})}
+const pred=(s,t)=>Math.round(50+(s[TS[t][4]]-s[TS[t][2]])/2);
+function coherence(r){if(!r.t)return null;const d=r.t.reduce((a,v,i)=>a+Math.abs(v-pred(r.adp,i)),0)/12;return d}
+const lvl=v=>v>=80?["Très élevé","h"]:v>=60?["Élevé","h"]:v>40?["Modéré","m"]:v>20?["Faible","l"]:["Très faible","l"];
+function styleOf(s){const srt=[...L].sort((a,b)=>s[b]-s[a]);let out=srt.filter(k=>s[k]>=55).slice(0,2);if(!out.length)out=[srt[0]];return out.map((k,i)=>i===0||s[k]>=65?k:k.toLowerCase()).join("")}
+function archOf(s){const srt=[...L].sort((a,b)=>s[b]-s[a]);return ARCH[s[srt[1]]>=55?srt[0]+srt[1]:srt[0]]}
+function pos(s){return{x:((s.D+s.I)-(s.S+s.C))/200,y:((s.D+s.C)-(s.I+s.S))/200}}
+function zoneOf(s){const p=pos(s),a=Math.atan2(p.y,p.x)*180/Math.PI,r=Math.hypot(p.x,p.y);let best=ZONES[0],d=999;
+ ZONES.forEach(z=>{const dd=Math.abs(((a-z[0])+540)%360-180);if(dd<d){d=dd;best=z}});
+ return{z:best,int:r<.08?"très équilibrée : vous puisez dans les quatre styles":r<.2?"modérée : style net mais nuancé":"marquée : style affirmé, visible par tous"}}
+const energyOf=r=>L.reduce((s,k)=>s+Math.abs(r.adp[k]-r.nat[k]),0);
+const enLabel=e=>e<30?"Faible":e<70?"Modéré":"Élevé";
+function tLabel(v,t){const [,l,,rr]=TS[t];return v<=20?"Très nettement "+l.toLowerCase():v<40?"Plutôt "+l.toLowerCase():v<=60?"Équilibré, selon la situation":v<80?"Plutôt "+rr.toLowerCase():"Très nettement "+rr.toLowerCase()}
+
+function wheel(points,zones){
+ const sc=v=>200+Math.max(-1,Math.min(1,v*1.8))*170,q=[["C",30,30],["D",200,30],["S",30,200],["I",200,200]];
+ let g=q.map(([k,x,y])=>`<rect x="${x}" y="${y}" width="170" height="170" fill="var(--${k}t)"/>`).join("");
+ g+=`<circle cx="200" cy="200" r="170" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="200" cy="200" r="85" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="30" y1="200" x2="370" y2="200" stroke="var(--line)" stroke-width="2"/><line x1="200" y1="30" x2="200" y2="370" stroke="var(--line)" stroke-width="2"/>`;
+ if(zones)[22.5,67.5,112.5,157.5].forEach(a=>{const r=a*Math.PI/180,x=Math.cos(r)*170,y=Math.sin(r)*170;g+=`<line x1="${200-x}" y1="${200+y}" x2="${200+x}" y2="${200-y}" stroke="var(--line)" stroke-width="1"/>`});
+ g+=q.map(([k,x,y])=>`<text x="${x===30?52:348}" y="${y===30?78:342}" text-anchor="middle" font-size="40" font-weight="800" fill="var(--${k})">${k}</text>`).join("");
+ g+=`<text x="200" y="20" text-anchor="middle" font-size="13" fill="var(--mute)">Tâches</text><text x="200" y="392" text-anchor="middle" font-size="13" fill="var(--mute)">Relations</text><text x="22" y="204" text-anchor="middle" font-size="13" fill="var(--mute)" transform="rotate(-90 22 204)">Posé</text><text x="380" y="204" text-anchor="middle" font-size="13" fill="var(--mute)" transform="rotate(90 380 204)">Rapide</text>`;
+ (points||[]).forEach(p=>{const x=sc(p.x),y=sc(-p.y);
+  g+=p.hollow?`<circle cx="${x}" cy="${y}" r="9" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/>`;
+  if(p.label)g+=`<text x="${x+(x>300?-14:14)}" y="${y+(p.dy||5)}" text-anchor="${x>300?"end":"start"}" font-size="14" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="4">${esc(p.label)}</text>`});
+ return `<svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Carte DISC">${g}</svg>`}
+
+function setNav(){$("#navTest").setAttribute("aria-current",view!=="team");$("#navTeam").setAttribute("aria-current",view==="team")}
+const save=()=>ls.set("disc_draft4",st);
+
+// ===== Accueil =====
+function renderIntro(){
+ const started=st.part>0||st.i>0||st.ans.nat.some(Boolean),last=ls.get("disc_last3");
+ app.innerHTML=`<div class="wrap hero"><div>
+ <h1>Quel est votre style de communication ?</h1>
+ <p>Un questionnaire en 3 parties (15 à 20 minutes) pour découvrir votre profil DISC : <b>qui vous êtes au naturel</b>, <b>ce que votre poste vous demande</b>, et vos <b>12 tendances</b> concrètes au quotidien. Le but : mieux se comprendre et mieux travailler ensemble. Ce n'est pas une évaluation.</p>
+ <div class="legend4">${L.map(k=>`<div style="background:var(--${k}t)"><b style="color:var(--${k})">${k} · ${NAME[k]}</b><span class="small">${Q[k]}</span></div>`).join("")}</div>
+ <label for="nm"><b>Votre prénom</b></label><input id="nm" maxlength="40" autocomplete="given-name" value="${esc(st.name)}" placeholder="ex. Camille">
+ <div class="actions"><button id="go">${started?"Reprendre le test":"Commencer le test"}</button>${started?'<button class="ghost" id="reset">Recommencer à zéro</button>':""}${last?'<button class="ghost" id="seeLast">Voir mon dernier résultat</button>':""}</div>
+ <div class="how"><b>Partie 1 — Qui je suis :</b> 20 séries de 4 mots, tous positifs. Choisissez celui qui vous ressemble <b>le plus</b> et celui qui vous ressemble <b>le moins</b>.<br><b>Partie 2 — Ce que mon poste me demande :</b> 16 situations de travail avec 4 réactions. Choisissez la plus attendue de vous et la moins attendue.<br><b>Partie 3 — Mes façons de faire :</b> 24 mises en situation. Placez-vous entre deux phrases.<br>Validez chaque page avec Suivant.<br>Répondez au premier ressenti, dans un endroit calme. Vous pouvez revenir en arrière à tout moment.</div>
+ </div><div>${wheel([])}</div></div>`;
+ $("#nm").oninput=e=>{st.name=e.target.value;save()};
+ $("#go").onclick=()=>{if(!st.name.trim()){$("#nm").focus();toast("Indiquez votre prénom");return}if(!st.t0)st.t0=Date.now();save();view="quiz";render()};
+ $("#reset")&&($("#reset").onclick=()=>{st=fresh(st.name);save();render()});
+ $("#seeLast")&&($("#seeLast").onclick=()=>{view="result";render()});
+}
+
+// ===== Questionnaire =====
+function pageDone(){const part=PARTS[st.part];if(part.k==="sit")return SPERM.slice(st.i*SP,st.i*SP+SP).every(i=>st.ans.sit[i]!=null);const a=st.ans[part.k][st.i];return a&&a.p!=null&&a.m!=null}
+function renderQuiz(){
+ const part=PARTS[st.part],done=OFF[st.part]+st.i;
+ let body="";
+ if(part.k==="sit"){
+  body=SPERM.slice(st.i*SP,st.i*SP+SP).map(i=>{const it=SIT[i],f=flip(i),lt=f?it[3]:it[2],rt=f?it[2]:it[3],v=st.ans.sit[i];
+   return`<div class="sit"><p class="sq">${it[1]}</p><div class="lk"><span class="sl">${lt}</span><div class="dots" role="radiogroup" aria-label="${esc(it[1])}">${SIX.map((w,j)=>{const sz=[40,34,28,28,34,40][j];return`<button class="dot6${v===j?" on":""}" style="width:${sz}px;height:${sz}px" data-i="${i}" data-v="${j}" role="radio" aria-checked="${v===j}"><s>${w} : ${j<3?lt:rt}</s></button>`}).join("")}</div><span class="sr">${rt}</span></div></div>`}).join("");
+  body=`<div class="block">${body}</div>`;
+ }else{
+  const a=st.ans[part.k][st.i]||{},w=part.k==="adp",b=w?WORK[st.i].slice(1):BLOCKS[st.i],ord=w?ORDW[st.i]:ORDER[st.i];
+  body=`${w?`<h2 style="margin:0 0 16px">${WORK[st.i][0]}</h2>`:""}<div class="hd"><span></span><span>${w?"Le plus attendu":"Le plus"}</span><span>${w?"Le moins attendu":"Le moins"}</span></div><div class="block">${ord.map(d=>`<div class="row${w?" long":""}"><span class="w">${b[d]}</span><button class="pick p${a.p===d?" on":""}" data-t="p" data-d="${d}" aria-pressed="${a.p===d}">Le plus</button><button class="pick m${a.m===d?" on":""}" data-t="m" data-d="${d}" aria-pressed="${a.m===d}">Le moins</button></div>`).join("")}</div>`;
+ }
+ const last=st.part===2&&st.i===7;
+ app.innerHTML=`<div class="wrap" style="max-width:${part.k==="sit"?760:640}px">
+ <p class="tag">${part.t}</p>${part.q?`<h2 style="margin-top:10px">${part.q}</h2>`:""}<p class="small mute" style="margin:0">${part.h}</p>
+ <div class="progress"><i style="width:${done/TOTAL*100}%"></i></div>
+ <p class="small mute" style="margin-bottom:14px">${part.k==="sit"?"Page "+(st.i+1)+" sur 8":(part.k==="adp"?"Situation ":"Série ")+(st.i+1)+" sur "+part.n} · ${Math.round(done/TOTAL*100)} % du test</p>
+ ${body}
+ <div class="actions"><button class="ghost" id="back">Retour</button><button id="next" ${pageDone()?"":"disabled"}>${last?"Voir mon résultat":"Suivant"}</button></div></div>`;
+ app.querySelectorAll(".pick").forEach(btn=>btn.onclick=()=>{const arr=st.ans[part.k],d=+btn.dataset.d,t=btn.dataset.t,o=t==="p"?"m":"p";
+  const cur={...(arr[st.i]||{})};cur[t]=d;if(cur[o]===d)delete cur[o];arr[st.i]=cur;save();renderQuiz()});
+ app.querySelectorAll(".dot6").forEach(btn=>btn.onclick=()=>{st.ans.sit[+btn.dataset.i]=+btn.dataset.v;save();const y=window.scrollY;renderQuiz();window.scrollTo(0,y)});
+ $("#back").onclick=()=>{if(st.i>0)st.i--;else if(st.part>0){st.part--;st.i=PARTS[st.part].n-1}else view="intro";save();render();window.scrollTo(0,0)};
+ $("#next").onclick=()=>{if(!pageDone())return;if(st.i<part.n-1)st.i++;else if(st.part<2){st.part++;st.i=0}else return finish();save();renderQuiz();window.scrollTo(0,0)};
+}
+
+async function finish(){
+ const r={name:st.name.trim(),nat:score(st.ans.nat,N),adp:score(st.ans.adp,NW),t:tends(st.ans.sit),at:Date.now(),min:st.t0?Math.round((Date.now()-st.t0)/6e4):null};
+ ls.set("disc_last3",r);st=fresh(st.name);save();view="result";render();window.scrollTo(0,0);
+ if(db&&myId){try{await db.doc("results/"+myId).set(r);toast("Résultat transmis à votre manager")}catch(e){toast("Résultat non enregistré en ligne — utilisez le code de partage")}}
+}
+const encode=r=>"DISC3-"+btoa(unescape(encodeURIComponent(JSON.stringify([r.name,L.map(k=>r.nat[k]),L.map(k=>r.adp[k]),r.t||null,r.at,r.min]))));
+function decode(s){try{const j=JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^DISC\d?-/,"")))));const c=v=>Math.max(0,Math.min(100,Math.round(+v||0)));const o=a=>Object.fromEntries(L.map((k,i)=>[k,c(a[i])]));
+ return{name:String(j[0]).slice(0,40),nat:o(j[1]),adp:o(j[2]),t:Array.isArray(j[3])&&j[3].length===12?j[3].map(c):null,at:+j[4]||Date.now(),min:j[5]==null?null:+j[5]}}catch(e){return null}}
+
+// ===== Rapport =====
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+function reliability(r){const sp=Math.max(...L.map(k=>r.nat[k]))-Math.min(...L.map(k=>r.nat[k])),coh=coherence(r),why=[];
+ if(r.min!=null&&r.min<7)why.push("test réalisé très vite (moins de 7 minutes)");
+ if(sp<25)why.push("quatre scores naturels très proches (profil polyvalent ou hésitations)");
+ if(coh!=null&&coh>25)why.push("mots choisis et mises en situation peu cohérents entre eux");
+ const lab=!why.length?"Bonne":why.length===1?"Correcte":"À confirmer";return{lab,why,coh}}
+
+function renderResult(){
+ const r=ls.get("disc_last3");if(!r){view="intro";return render()}
+ const sn=styleOf(r.nat),sa=styleOf(r.adp),ar=archOf(r.nat),zn=zoneOf(r.nat),za=zoneOf(r.adp),rel=reliability(r),en=energyOf(r);
+ const srt=[...L].sort((a,b)=>r.nat[b]-r.nat[a]),k1=srt[0],k2=srt[1],p1=P[k1],p2=P[k2],two=r.nat[k2]>=55;
+ const pick=(k,n1,n2)=>[...p1[k].slice(0,n1),...(two?p2[k].slice(0,n2):p1[k].slice(n1,n1+n2))];
+ const date=new Date(r.at).toLocaleDateString("fr-FR");
+ const enTxt={Faible:"Votre poste vous demande peu de changer : vous travaillez dans votre style naturel.",Modéré:"Vous ajustez une partie de votre comportement au travail. C'est normal et gérable.",Élevé:"Votre poste vous demande d'agir assez loin de votre nature : source possible de fatigue, à évoquer avec votre manager."}[enLabel(en)];
+ const gaps=L.map(k=>{const d=r.adp[k]-r.nat[k];if(Math.abs(d)<15)return"";
+  return`<p class="note" style="border-color:var(--${k})"><b>${NAME[k]} : ${d>0?"+":""}${d} points au travail.</b> ${d>0?`Vous forcez le registre « ${FOCUS[k]} » plus que spontanément.`:`Vous mettez de côté une partie de ce registre naturel : ressource peut-être sous-utilisée.`}</p>`}).join("");
+ const strong=r.t?r.t.map((v,i)=>({v,i,d:Math.abs(v-50)})).sort((a,b)=>b.d-a.d).slice(0,3):[];
+ const bars=L.map(k=>`<div class="bar"><span class="l" style="color:var(--${k})">${k} · ${NAME[k]}</span><div class="track"><i style="width:${r.nat[k]}%;background:var(--${k})"></i><i class="a" style="width:${r.adp[k]}%;background:var(--${k})"></i></div><span class="v">${r.nat[k]} · ${r.adp[k]}</span></div>`).join("");
+ const sec=(t,sub,html,open)=>`<details class="sec"${open?" open":""}><summary>${t}<span>${sub}</span></summary><div class="card">${html}</div></details>`;
+
+ app.innerHTML=`<div class="wrap">
+ <p class="tag">Rapport de ${esc(r.name)} · ${date}</p><h1 style="margin-top:12px">L'essentiel en un coup d'œil</h1>
+ <div class="sheet sec">
+  <div class="top"><div>
+   <div class="style">${sn} <span class="mute" style="font-weight:500">/ ${sa}</span></div>
+   <p class="small mute" style="margin:6px 0 14px">Au naturel / au travail · majuscule = trait fort, minuscule = trait secondaire</p>
+   <h2 style="margin:0">${ar[0]}</h2><p style="margin:.3em 0 16px">${ar[1]}</p>
+   <div class="bars">${bars}</div><p class="small mute" style="margin:8px 0 0">Barre pleine = naturel · barre claire = travail · pointillé = 50, la moyenne</p>
+  </div><div>${wheel(Math.hypot(pos(r.nat).x-pos(r.adp).x,pos(r.nat).y-pos(r.adp).y)<.03?[{...pos(r.nat),label:"Naturel = travail"}]:[{...pos(r.nat),label:"Naturel"},{...pos(r.adp),hollow:true,label:"Travail",dy:22}],true)}</div></div>
+  <div class="cols">
+   <div><h3 style="color:var(--S)">Mes forces</h3><ul>${li(pick("forces",2,1))}</ul></div>
+   <div><h3 style="color:var(--C)">Ce dont j'ai besoin</h3><ul>${li(pick("besoins",2,1))}</ul></div>
+   <div><h3>Avec moi, il faut…</h3><ul>${li(pick("faire",2,1))}</ul></div>
+   <div><h3 style="color:var(--D)">Avec moi, il faut éviter…</h3><ul>${li(pick("eviter",2,1))}</ul></div>
+  </div>
+  <div class="strip">
+   <div><span>Sous stress, je peux</span><b>${p1.stress[0]}</b></div>
+   <div><span>Ma piste de progrès</span><b>${p1.progres[0]}</b></div>
+   <div><span>Effort d'adaptation au travail</span><b>${enLabel(en)} (${en} pts)</b></div>
+   <div><span>Fiabilité des réponses</span><b>${rel.lab}</b></div>
+  </div>
+ </div>
+ ${rel.why.length?`<p class="note small" style="border-color:var(--I)"><b>Fiabilité ${rel.lab.toLowerCase()} :</b> ${rel.why.join(" ; ")}. Si le rapport ne vous ressemble pas, refaites le test au calme.</p>`:""}
+
+ <h2 class="sec" style="margin-top:34px">Pour aller plus loin</h2><p class="mute small" style="margin-top:0">Chaque partie s'ouvre d'un clic.</p>
+
+ ${sec("1. Vos quatre dimensions","D, I, S, C en détail",`<div class="how">Scores de 0 à 100 : <b>50 = moyenne</b>. Au-dessus, le trait est plus présent que la moyenne ; en dessous, moins. Aucun style n'est meilleur qu'un autre.</div>
+  ${L.map(k=>{const v=lvl(r.nat[k]),va=lvl(r.adp[k]);return`<p class="note" style="border-color:var(--${k})"><b style="color:var(--${k})">${NAME[k]}</b> — <span class="small mute">${Q[k]}</span><br><span class="lvl" style="background:var(--${k}t);color:var(--${k})">Naturel : ${v[0]} · ${r.nat[k]}</span> <span class="lvl" style="background:var(--line)">Travail : ${va[0]} · ${r.adp[k]}</span><br>${LV[k][v[1]]}</p>`}).join("")}`)}
+
+ ${sec("2. Vos 12 tendances au quotidien","mises en situation",r.t?`<div class="how">Chaque ligne oppose deux façons de faire. <b>Point plein</b> = vos réponses aux mises en situation. <b>Rond vide</b> = ce que laissent prévoir vos scores DISC au travail. Au centre = équilibré, vous variez selon la situation.</div>
+  ${TS.map((t,i)=>{const v=r.t[i],pv=pred(r.adp,i),side=v<50?5:6;return`<div class="cont"><div class="ch"><span style="color:var(--${t[2]})">${t[1]} (${t[2]})</span><span class="mute" style="font-weight:500">${t[0]}</span><span style="color:var(--${t[4]})">${t[3]} (${t[4]})</span></div>
+   <div class="cl" style="--la:var(--${t[2]}t);--ra:var(--${t[4]}t)"><i class="p" style="left:${pv}%" title="Prévu par le DISC : ${pv}"></i><i style="left:${v}%" title="Vos réponses : ${v}"></i></div>
+   <div class="small"><b>${tLabel(v,i)}.</b> ${v<40?t[5]:v>60?t[6]:"Vous savez être "+t[1].toLowerCase()+" ou "+t[3].toLowerCase()+" selon ce que demande la situation."}</div></div>`}).join("")}
+  <p class="small mute">Cohérence entre les deux mesures : écart moyen de ${Math.round(rel.coh)} points (moins de 15 = très cohérent, 15 à 25 = cohérent, plus de 25 = à confirmer).</p>`:`<p class="mute">Ce résultat a été saisi sans la partie 3.</p>`)}
+
+ ${sec("3. Votre position sur la carte","8 zones",`<div class="how">Axe horizontal : <b>rythme</b> (posé ← → rapide). Axe vertical : <b>priorité</b> (relations ↓ ↑ tâches). Plus le point est loin du centre, plus le style est marqué.</div>
+  <p><b>Au naturel — zone ${zn.z[1]} :</b> ${zn.z[2]}<br><span class="small mute">Intensité ${zn.int}.</span></p><p><b>Au travail — zone ${za.z[1]} :</b> ${za.z[2]}<br><span class="small mute">Intensité ${za.int}.</span></p>`)}
+
+ ${sec("4. Naturel ou travail : vos écarts","effort d'adaptation",`<div class="how">Un écart de 15 points ou plus est significatif. L'effort d'adaptation additionne les quatre écarts : moins de 30 = faible, 30 à 69 = modéré, 70 et plus = élevé.</div>
+  <p><b>Effort d'adaptation : ${enLabel(en)} (${en} points).</b> ${enTxt}</p>${gaps||`<p class="mute">Aucun écart significatif : votre comportement au travail est proche de votre nature.</p>`}`)}
+
+ ${sec("5. Motivations, besoins et stress","ce qui vous fait avancer ou vous freine",`<div class="grid2">
+  <div><h3 style="color:var(--C)">Ce qui vous motive</h3><ul>${li(pick("besoins",3,2))}</ul><p class="small"><b>Environnement idéal :</b> ${p1.env}${two?" "+p2.env:""}</p></div>
+  <div><h3 style="color:var(--D)">Sous stress, vous pouvez…</h3><ul>${li(pick("stress",3,1))}</ul><p class="small"><b>Ce que vous cherchez à éviter :</b> ${p1.peurs}.</p></div>
+  <div><h3 style="color:var(--S)">Vos forces</h3><ul>${li(pick("forces",3,2))}</ul></div>
+  <div><h3 style="color:var(--I)">Pistes de progrès</h3><ul>${li(pick("progres",3,1))}</ul></div></div>`)}
+
+ ${sec("6. S'adapter aux autres styles","la règle : traiter l'autre comme il aime être traité",`<div class="how">Pour reconnaître un style : la personne est-elle <b>rapide et directe</b> (D, I) ou <b>posée et réservée</b> (S, C) ? <b>Centrée tâches</b> (D, C) ou <b>centrée relations</b> (I, S) ?</div>
+  <div class="grid4">${L.map(k=>`<div class="card" style="padding:16px;border-top:6px solid var(--${k})"><b style="color:var(--${k})">Face à un ${k}</b><p class="small" style="margin:.4em 0 0">${P[k].adapt}</p></div>`).join("")}</div>`)}
+
+ <div class="card sec"><h3>Partager mon résultat</h3>
+  <p class="small mute">${db&&myId?"Votre résultat a été transmis automatiquement à votre manager. ":""}Vous pouvez aussi copier ce code et l'envoyer à votre manager : il l'ajoutera à la carte de l'équipe.</p>
+  <code class="k">${esc(encode(r))}</code>
+  <div class="actions" style="justify-content:flex-start"><button id="cp">Copier le code</button><button class="ghost" id="cps">Copier la synthèse</button><button class="ghost" id="again">Refaire le test</button></div>
+  <details><summary class="small">Méthode de calcul</summary><div class="small">
+  <p><b>Dimensions :</b> chaque mot (partie 1) et chaque réaction (partie 2) appartient à une dimension. « Le plus » donne +1 à sa dimension, « le moins » −1. Naturel : 20 séries, brut de −20 à +20, converti par <b>50 + brut × 2,5</b>. Travail : 16 situations, brut de −16 à +16, converti par <b>50 + brut × 3,125</b>. Niveaux : 0–20 très faible · 21–40 faible · 41–59 modéré · 60–79 élevé · 80–100 très élevé. Style : dimensions à 55 ou plus (2 au maximum), en majuscule à partir de 65.</p>
+  <p><b>Tendances :</b> 2 mises en situation par tendance, sur une échelle de 6 (sans milieu, pour éviter les réponses neutres). La moitié des phrases est inversée pour éviter de cocher toujours du même côté. Valeur prévue par le DISC = 50 + (lettre de droite − lettre de gauche) ÷ 2.</p>
+  <p><b>Carte :</b> rythme = (D + I) − (S + C) ; priorité = (D + C) − (I + S). Les scores sont relatifs : ils décrivent vos préférences les unes par rapport aux autres.</p></div></details></div>
+ <p class="small mute sec">Outil d'auto-positionnement inspiré du modèle DISC de W. M. Marston. Il décrit des tendances de comportement, pas une personnalité figée, et n'a pas de validation psychométrique : à utiliser pour échanger, jamais pour évaluer ou sélectionner.</p></div>`;
+ const cp=async t=>{try{await navigator.clipboard.writeText(t);toast("Copié")}catch(e){toast("Copie refusée — sélectionnez le texte")}};
+ $("#cp").onclick=()=>cp(encode(r));
+ $("#cps").onclick=()=>cp(`Profil DISC de ${r.name} (${date})\nStyle : ${sn} au naturel / ${sa} au travail — ${ar[0]}\n${ar[1]}\nScores naturel : ${L.map(k=>k+" "+r.nat[k]).join(" · ")} | travail : ${L.map(k=>k+" "+r.adp[k]).join(" · ")}\nMes forces : ${pick("forces",2,1).join(" ; ")}\nJ'ai besoin de : ${pick("besoins",2,1).join(" ; ")}\nAvec moi, il faut : ${pick("faire",2,1).join(" ; ")}\nÀ éviter : ${pick("eviter",2,1).join(" ; ")}${strong.length?"\nMes tendances les plus nettes : "+strong.map(s=>tLabel(s.v,s.i).toLowerCase()+" ("+TS[s.i][0].toLowerCase()+")").join(" ; "):""}`);
+ $("#again").onclick=()=>{view="intro";render()};
+}
+
+// ===== Vue équipe =====
+function pairNote(a,b){const pa=pos(a.nat),pb=pos(b.nat),ry=Math.sign(pa.x)!==Math.sign(pb.x)&&Math.abs(pa.x-pb.x)>.1,pr=Math.sign(pa.y)!==Math.sign(pb.y)&&Math.abs(pa.y-pb.y)>.1;
+ const f=pa.x>pb.x?a.name:b.name,s=pa.x>pb.x?b.name:a.name,t=pa.y>pb.y?a.name:b.name,r=pa.y>pb.y?b.name:a.name;
+ if(ry&&pr)return["Double écart",`Rythme et priorités opposés. ${esc(f)} : laisser du temps et parler de l'humain ; ${esc(s)} : aller plus vite à l'essentiel.`];
+ if(ry)return["Rythme",`${esc(f)} veut avancer vite, ${esc(s)} veut réfléchir : fixez ensemble un délai de décision.`];
+ if(pr)return["Priorité",`${esc(t)} pense d'abord « quoi », ${esc(r)} d'abord « qui » : traitez les deux dans l'échange.`];
+ return["Proches","Styles compatibles. Même angle mort possible : faites-vous challenger par un style opposé."]}
+
+function renderTeam(){
+ const list=[...Object.entries(team).map(([id,r])=>({...r,id})),...manual.map((r,i)=>({...r,id:"m"+i})).filter(m=>!Object.values(team).some(t=>t.name===m.name&&t.at===m.at))];
+ const dom=k=>list.filter(r=>[...L].sort((a,b)=>r.nat[b]-r.nat[a])[0]===k).length;
+ const avg=(k,f="nat")=>list.length?Math.round(list.reduce((s,r)=>s+r[f][k],0)/list.length):0;
+ const withT=list.filter(r=>r.t),tAvg=TS.map((_,i)=>withT.length?Math.round(withT.reduce((s,r)=>s+r.t[i],0)/withT.length):null);
+ const ins=[];
+ if(list.length>=2){L.forEach(k=>{if(!dom(k))ins.push(`<b style="color:var(--${k})">Aucun profil ${k} dominant.</b> ${{D:"Les décisions risquent de traîner : désignez clairement qui tranche et quand.",I:"Pensez à valoriser, célébrer et communiquer vers l'extérieur.",S:"Veillez à l'accompagnement des changements et au suivi dans la durée.",C:"Sécurisez la relecture, la qualité et le respect des règles."}[k]}`)});
+  const fast=list.filter(r=>pos(r.nat).x>0).length,task=list.filter(r=>pos(r.nat).y>0).length;
+  ins.push(`<b>Rythme :</b> ${fast} rapide(s) · ${list.length-fast} posé(s). Annoncez à l'avance les sujets à décider.`);
+  ins.push(`<b>Priorité :</b> ${task} orienté(s) tâches · ${list.length-task} orienté(s) relations. Équilibrez en réunion le « quoi » et le « avec qui ».`);
+  const tired=list.filter(r=>energyOf(r)>=70).map(r=>esc(r.name));
+  if(tired.length)ins.push(`<b>Effort d'adaptation élevé :</b> ${tired.join(", ")}. Le poste leur demande d'agir loin de leur nature : à aborder en entretien.`)}
+ const pairs=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++)pairs.push([list[i],list[j],pairNote(list[i],list[j])]);
+ app.innerHTML=`<div class="wrap">
+ <h1>La carte DISC de l'équipe</h1>
+ <p class="mute">${db&&canSeeTeam?"Les résultats arrivent ici automatiquement quand quelqu'un termine le test. Vous seul(e) les voyez.":"Ajoutez les codes que vos collaborateurs vous envoient à la fin du test."} Point = style naturel.</p>
+ <div class="hero sec"><div>${wheel(list.map(r=>({...pos(r.nat),label:r.name})),true)}</div><div>
+  <div class="grid2">${L.map(k=>`<div class="card" style="padding:14px;border-top:6px solid var(--${k})"><b style="color:var(--${k});font-size:28px">${dom(k)}</b><div class="small">${k} dominant · moyenne ${avg(k)} (travail ${avg(k,"adp")})</div></div>`).join("")}</div>
+  ${ins.length?`<div class="sec">${ins.map(t=>`<p class="note">${t}</p>`).join("")}</div>`:`<p class="sec mute">${list.length?"Ajoutez au moins deux personnes pour voir les tendances de l'équipe.":"Aucun résultat pour le moment. Partagez le lien de cette page avec votre équipe."}</p>`}
+ </div></div>
+ ${list.length?`<div class="card sec"><h2>Membres</h2><div class="scroll"><table class="stack"><thead><tr><th>Prénom</th><th>Naturel</th><th>Travail</th><th>Profil</th><th>D</th><th>I</th><th>S</th><th>C</th><th>Effort</th><th>Fiabilité</th><th></th></tr></thead><tbody>
+ ${list.map(r=>`<tr><td><b>${esc(r.name)}</b><br><span class="small mute">${new Date(r.at).toLocaleDateString("fr-FR")}</span></td><td>${styleOf(r.nat)}</td><td>${styleOf(r.adp)}</td><td>${archOf(r.nat)[0]}</td>${L.map(k=>`<td class="n">${r.nat[k]}</td>`).join("")}<td>${enLabel(energyOf(r))}</td><td>${reliability(r).lab}</td><td><button class="ghost small" data-open="${esc(r.id)}">Rapport</button> <button class="ghost small" data-del="${esc(r.id)}">Retirer</button></td></tr>`).join("")}
+ </tbody></table></div></div>`:""}
+ ${withT.length>=2?`<div class="card sec"><h2>Tendances moyennes de l'équipe</h2><div class="how">Point = moyenne de l'équipe sur chaque tendance (${withT.length} personnes).</div>${TS.map((t,i)=>`<div class="cont"><div class="ch"><span style="color:var(--${t[2]})">${t[1]}</span><span class="mute" style="font-weight:500">${t[0]}</span><span style="color:var(--${t[4]})">${t[3]}</span></div><div class="cl" style="--la:var(--${t[2]}t);--ra:var(--${t[4]}t)"><i style="left:${tAvg[i]}%"></i></div></div>`).join("")}</div>`:""}
+ ${pairs.length?`<div class="card sec"><h2>Binômes : où peuvent naître les frictions</h2><div class="how">Rythme = l'un rapide, l'autre posé. Priorité = l'un tâches, l'autre relations. Double écart = les deux.</div><div class="scroll"><table class="stack"><thead><tr><th>Binôme</th><th>Type</th><th>Conseil</th></tr></thead><tbody>
+ ${pairs.map(([a,b,n])=>`<tr><td><b>${esc(a.name)} × ${esc(b.name)}</b></td><td>${n[0]}</td><td class="small">${n[1]}</td></tr>`).join("")}</tbody></table></div></div>`:""}
+ <div class="card sec"><h3>Ajouter un résultat par code</h3><textarea id="codes" rows="3" placeholder="Collez un ou plusieurs codes DISC3-…"></textarea>
+ <div class="actions" style="justify-content:flex-start"><button id="add">Ajouter</button></div>
+ <p class="small mute">${db&&canSeeTeam?"Les résultats ajoutés par code sont enregistrés avec ceux de l'équipe, visibles par vous seul(e).":"Sans enregistrement en ligne, les codes ajoutés ne restent que le temps de la visite."}</p></div></div>`;
+ $("#add").onclick=async()=>{const rs=$("#codes").value.split(/\s+/).filter(Boolean).map(decode).filter(Boolean);if(!rs.length){toast("Aucun code valide");return}
+  for(const r of rs){if(db&&canSeeTeam){try{await db.doc("results/code-"+r.at+"-"+Math.random().toString(36).slice(2,7)).set(r)}catch(e){manual.push(r)}}else manual.push(r)}
+  toast(rs.length+" résultat(s) ajouté(s)");renderTeam()};
+ app.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const id=b.dataset.del;
+  if(id.startsWith("m")){manual.splice(+id.slice(1),1);renderTeam()}else{try{await db.doc("results/"+id).delete()}catch(e){toast("Suppression refusée")}}});
+ app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const r=list.find(x=>x.id===b.dataset.open);if(r){ls.set("disc_last3",r);view="result";render();window.scrollTo(0,0)}});
+}
+
+function render(){setNav();({intro:renderIntro,quiz:renderQuiz,result:renderResult,team:renderTeam})[view]()}
+$("#navTest").onclick=()=>{view="intro";render()};
+$("#navTeam").onclick=()=>{view="team";render()};
+render();
+
+(async()=>{
+ try{
+  const user=await claude.use("user");db=await claude.use("db");
+  if(user){try{myId=await user.id()}catch(e){}canSeeTeam=(await user.isOwner().catch(()=>false))||(await user.canEdit().catch(()=>false))}
+  if(db&&myId&&!ls.get("disc_last3")){try{const d=await db.doc("results/"+myId).get();const v=d&&(typeof d.data==="function"?d.data():d);if(v&&v.nat){ls.set("disc_last3",v);if(view==="intro")render()}}catch(e){}}
+  if(db&&canSeeTeam){const valid=v=>v&&v.nat&&v.adp&&typeof v.name==="string";
+   db.collection("results").onSnapshot(snap=>{const o={};(snap.docs||snap||[]).forEach(d=>{const v=typeof d.data==="function"?d.data():d.data;if(valid(v))o[d.id]=v});team=o;if(view==="team")renderTeam()},()=>{})}
+  if(view==="team"||view==="intro")render();
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
